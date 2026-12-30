@@ -1,0 +1,17 @@
+{
+  "id": "/cyclog/partner/",
+  "name": "Cyclog 파트너",
+  "short_name": "Cyclog 파트너",
+  "description": "공유받은 생리 캘린더 보기",
+  "lang": "ko",
+  "start_url": "/cyclog/partner/",
+  "scope": "/cyclog/partner/",
+  "display": "standalone",
+  "background_color": "#fcf8f4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

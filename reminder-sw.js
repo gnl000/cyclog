@@ -3,15 +3,22 @@
 self.addEventListener('push', (event) => {
   event.waitUntil(
     (async () => {
-      let text = { title: 'Cyclog', body: '' };
+      let title = 'Cyclog';
+      let body = '';
       try {
         const saved = await (await caches.open('cyclog-reminder')).match('text');
-        if (saved) text = await saved.json();
+        if (saved) {
+          const text = await saved.json();
+          const now = new Date();
+          const left = Math.round((Date.parse(text.due) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86_400_000);
+          title = text.title;
+          body = text.bodies[left] ?? '';
+        }
       } catch {
         // 문구를 못 읽어도 알림은 띄운다
       }
-      await self.registration.showNotification(text.title, {
-        body: text.body,
+      await self.registration.showNotification(title, {
+        body,
         tag: 'cyclog-reminder',
         icon: new URL('icon-192.png', self.registration.scope).href,
       });
